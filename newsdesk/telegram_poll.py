@@ -72,13 +72,15 @@ async def seed_channel_if_needed(
     entity = await client.get_entity(username)
     records: list[dict] = []
 
-    if config.INITIAL_BACKFILL_LIMIT <= 0:
+    backfill = config.INITIAL_BACKFILL_LIMIT
+    if backfill is not None and backfill <= 0:
         msgs = await client.get_messages(entity, limit=1)
         state[key] = msgs[0].id if msgs else 0
         return records
 
+    # None => Telethon fetches the full channel history (no hard cap).
     collected: list[Message] = []
-    async for msg in client.iter_messages(entity, limit=config.INITIAL_BACKFILL_LIMIT):
+    async for msg in client.iter_messages(entity, limit=backfill):
         if msg.text:
             collected.append(msg)
 

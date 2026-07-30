@@ -373,7 +373,7 @@ def insert_messages(
 def list_messages(
     conn: sqlite3.Connection,
     filter_mode: NewsFilter,
-    limit: int = 2000,
+    limit: int | None = None,
     start_utc: str | None = None,
     end_utc: str | None = None,
     query: str | None = None,
@@ -425,8 +425,11 @@ def list_messages(
         if filter_mode == NewsFilter.FAVORITES
         else "ORDER BY m.date_utc DESC, m.message_id DESC"
     )
-    sql = f"{base} {where} {order} LIMIT ?"
-    params.append(limit)
+    if limit is not None and limit > 0:
+        sql = f"{base} {where} {order} LIMIT ?"
+        params.append(limit)
+    else:
+        sql = f"{base} {where} {order}"
     cur = conn.execute(sql, tuple(params))
     rows = []
     for row in cur:

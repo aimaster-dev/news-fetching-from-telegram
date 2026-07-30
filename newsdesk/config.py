@@ -33,11 +33,13 @@ SESSION_PATH = str(DATA_DIR / "news_fetch_session")
 
 POLL_INTERVAL_SEC = 30
 # First poll for a new channel: how many recent text posts to store once (newest first).
-# 0 = only remember latest id (no backlog). 1 = one prior post, then only newer posts after that.
-INITIAL_BACKFILL_LIMIT = 1
+# None = fetch all available history. 0 = only remember latest id (no backlog).
+# Positive int = that many most-recent text posts.
+INITIAL_BACKFILL_LIMIT: int | None = None
 
 UI_REFRESH_MS = 400
-LIST_PAGE_SIZE = 200000000
+# Max rows shown in the feed list. None = no LIMIT (show all matching rows).
+LIST_PAGE_SIZE: int | None = None
 
 # Fetch HTML from URLs in message text and store extracted article body (not raw links only).
 FETCH_LINK_CONTENT = True
