@@ -152,13 +152,18 @@ The desktop window opens and the background worker starts polling immediately.
 
 ### Useful UI actions
 
+The main window is a three-pane dark desk: **Channels** (left), **message table + filters** (center), **detail preview** (right).
+
 | Action | Where |
 |--------|--------|
-| Add / remove / enable channels | **Channels → Manage subscriptions…** |
+| Add channel | Blue **+** in the Channels sidebar (or **Channels → Add channel…**) |
+| Enable / disable polling | Checkbox next to a channel |
+| Remove channel | Right-click channel → Remove |
+| Filter by channel | Click a channel, or use **All Channels** combo |
+| Search / status / date range | Top filter bar → **Search** (use **Clear dates** to ignore the range) |
+| Mark read / favorite / delete / export | Bottom action bar |
+| Open or copy article link | Detail pane buttons |
 | Change poll interval | **Tools → Preferences…** |
-| Search posts | Toolbar **Search** field |
-| Filter unseen / favorites | Toolbar **Show** combo |
-| Export selection to Word | **News → Export selected to Word…** |
 | Keep running in tray | Close window → choose minimize to tray |
 
 ## Configuration knobs

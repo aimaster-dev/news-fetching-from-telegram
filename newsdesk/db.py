@@ -377,6 +377,7 @@ def list_messages(
     start_utc: str | None = None,
     end_utc: str | None = None,
     query: str | None = None,
+    channel_key: str | None = None,
 ) -> list[NewsRow]:
     base = """
         SELECT m.channel_key, m.channel_label, m.message_id, m.date_utc, m.text,
@@ -398,6 +399,10 @@ def list_messages(
         where_clauses.append("s.channel_key IS NOT NULL")
     elif filter_mode == NewsFilter.FAVORITES:
         where_clauses.append("f.channel_key IS NOT NULL")
+
+    if channel_key:
+        where_clauses.append("m.channel_key = ?")
+        params.append(channel_key)
 
     if start_utc:
         where_clauses.append("m.date_utc >= ?")
@@ -457,6 +462,24 @@ def unseen_count(conn: sqlite3.Connection) -> int:
         WHERE s.channel_key IS NULL
         """
     ).fetchone()
+    return int(row["c"]) if row else 0
+
+
+def unseen_counts_by_channel(conn: sqlite3.Connection) -> dict[str, int]:
+    cur = conn.execute(
+        """
+        SELECT m.channel_key, COUNT(*) AS c
+        FROM messages m
+        LEFT JOIN seen s ON s.channel_key = m.channel_key AND s.message_id = m.message_id
+        WHERE s.channel_key IS NULL
+        GROUP BY m.channel_key
+        """
+    )
+    return {str(r["channel_key"]): int(r["c"]) for r in cur}
+
+
+def message_count(conn: sqlite3.Connection) -> int:
+    row = conn.execute("SELECT COUNT(*) AS c FROM messages").fetchone()
     return int(row["c"]) if row else 0
 
 
